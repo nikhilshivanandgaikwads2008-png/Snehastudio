@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sneha Studio – Photography & Videography</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C8963E;
+    --gold-light: #E8B96A;
+    --cream: #FAF7F2;
+    --charcoal: #1A1A1A;
+    --mid: #4A4A4A;
+    --soft: #8A8A8A;
+    --white: #FFFFFF;
+    --error: #C0392B;
+    --success: #27AE60;
+    --radius: 4px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--charcoal); }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(26,26,26,0.96); backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 64px;
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: var(--gold); letter-spacing: 2px; cursor: pointer; }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a { color: #ccc; text-decoration: none; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; transition: color .2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-btn { background: var(--gold); color: var(--white); border: none; padding: 8px 20px; border-radius: var(--radius); font-size: 0.82rem; cursor: pointer; font-family: 'Inter', sans-serif; letter-spacing: 1px; transition: background .2s; }
+  .nav-btn:hover { background: var(--gold-light); }
+  .nav-user { display: flex; align-items: center; gap: 12px; }
+  .nav-user-name { color: var(--gold-light); font-size: 0.82rem; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1105 60%, #0d0d0d 100%);
+    position: relative; overflow: hidden; padding-top: 64px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 60% 50%, rgba(200,150,62,0.12) 0%, transparent 70%);
+  }
+  .hero-content { text-align: center; position: relative; z-index: 1; padding: 0 20px; }
+  .hero-eyebrow { font-size: 0.75rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 9vw, 7rem); font-weight: 300; color: var(--white); line-height: 1.05; margin-bottom: 20px; }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub { color: #aaa; font-size: 1.05rem; font-weight: 300; margin-bottom: 40px; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--white); border: none; padding: 14px 36px; font-size: 0.9rem; border-radius: var(--radius); cursor: pointer; font-family: 'Inter'; letter-spacing: 1px; transition: all .2s; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.3); padding: 14px 36px; font-size: 0.9rem; border-radius: var(--radius); cursor: pointer; font-family: 'Inter'; letter-spacing: 1px; transition: all .2s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ===== GALLERY ===== */
+  section { padding: 80px 40px; }
+  .section-label { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 400; color: var(--charcoal); margin-bottom: 12px; }
+  .section-sub { color: var(--soft); font-size: 0.95rem; max-width: 520px; }
+
+  #gallery { background: var(--cream); }
+  .gallery-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; flex-wrap: wrap; gap: 20px; }
+  .gallery-filter { display: flex; gap: 10px; flex-wrap: wrap; }
+  .filter-btn { background: none; border: 1px solid #ddd; padding: 7px 18px; border-radius: 20px; font-size: 0.82rem; cursor: pointer; transition: all .2s; color: var(--mid); }
+  .filter-btn.active, .filter-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--white); }
+  .gallery-grid { columns: 3; gap: 16px; }
+  .gallery-grid.cols-2 { columns: 2; }
+  @media(max-width:900px){ .gallery-grid { columns: 2; } }
+  @media(max-width:600px){ .gallery-grid { columns: 1; } }
+  .gallery-item { break-inside: avoid; margin-bottom: 16px; border-radius: var(--radius); overflow: hidden; position: relative; cursor: pointer; group: true; }
+  .gallery-item img, .gallery-item video { width: 100%; display: block; transition: transform .4s; }
+  .gallery-item:hover img, .gallery-item:hover video { transform: scale(1.03); }
+  .gallery-item-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.55), transparent); opacity: 0; transition: opacity .3s; display: flex; align-items: flex-end; padding: 14px; }
+  .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+  .gallery-item-meta { color: white; font-size: 0.8rem; }
+  .gallery-item-type { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.6); color: white; font-size: 0.7rem; padding: 3px 8px; border-radius: 10px; }
+  .gallery-empty { text-align: center; padding: 60px 20px; color: var(--soft); }
+  .gallery-empty svg { margin-bottom: 16px; opacity: 0.4; }
+
+  /* ===== SERVICES ===== */
+  #services { background: var(--charcoal); }
+  #services .section-title { color: var(--white); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; margin-top: 48px; }
+  .service-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(200,150,62,0.2); border-radius: var(--radius); padding: 32px 24px; transition: border-color .2s, transform .2s; }
+  .service-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .service-icon { font-size: 2rem; margin-bottom: 16px; }
+  .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--white); margin-bottom: 8px; }
+  .service-desc { color: #999; font-size: 0.88rem; line-height: 1.6; }
+
+  /* ===== RATINGS ===== */
+  #ratings { background: var(--cream); }
+  .rating-summary { display: flex; align-items: center; gap: 32px; margin-bottom: 48px; padding: 32px; background: var(--white); border-radius: 8px; box-shadow: var(--shadow); flex-wrap: wrap; }
+  .rating-big { text-align: center; }
+  .rating-num { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 600; color: var(--gold); line-height: 1; }
+  .rating-stars-big { font-size: 1.5rem; color: var(--gold); letter-spacing: 3px; }
+  .rating-total { color: var(--soft); font-size: 0.85rem; margin-top: 4px; }
+  .rating-bars { flex: 1; min-width: 200px; }
+  .rating-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.82rem; color: var(--mid); }
+  .rating-bar-track { flex: 1; height: 8px; background: #eee; border-radius: 4px; overflow: hidden; }
+  .rating-bar-fill { height: 100%; background: var(--gold); border-radius: 4px; transition: width .6s; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .review-card { background: var(--white); border-radius: 8px; padding: 24px; box-shadow: var(--shadow); }
+  .review-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .review-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 1rem; flex-shrink: 0; }
+  .review-meta { flex: 1; }
+  .review-name { font-weight: 600; font-size: 0.9rem; }
+  .review-date { color: var(--soft); font-size: 0.78rem; }
+  .review-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 8px; }
+  .review-text { color: var(--mid); font-size: 0.88rem; line-height: 1.6; }
+  .reviews-empty { text-align: center; padding: 40px; color: var(--soft); }
+
+  /* ===== REQUEST FORM ===== */
+  #request { background: #111; }
+  #request .section-title { color: var(--white); }
+  #request .section-sub { color: #777; }
+  .request-form-wrap { max-width: 620px; margin-top: 48px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media(max-width:600px){ .form-row { grid-template-columns: 1fr; } }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; color: #aaa; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); padding: 12px 16px; border-radius: var(--radius);
+    font-family: 'Inter'; font-size: 0.9rem; transition: border-color .2s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: #222; }
+  .form-notice { color: #888; font-size: 0.82rem; margin-bottom: 20px; }
+  .form-notice.login-req { color: var(--gold-light); }
+  .form-notice a { color: var(--gold); cursor: pointer; text-decoration: underline; }
+
+  /* ===== FOOTER ===== */
+  footer { background: var(--charcoal); padding: 40px; text-align: center; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--gold); margin-bottom: 8px; }
+  .footer-tagline { color: #777; font-size: 0.85rem; margin-bottom: 20px; }
+  .footer-copy { color: #555; font-size: 0.78rem; }
+
+  /* ===== MODALS ===== */
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--white); border-radius: 8px; width: 100%; max-width: 480px; padding: 40px; position: relative; max-height: 90vh; overflow-y: auto; }
+  .modal-dark { background: #1a1a1a; }
+  .modal-close { position: absolute; top: 16px; right: 20px; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--soft); }
+  .modal-dark .modal-close { color: #777; }
+  .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; margin-bottom: 6px; color: var(--charcoal); }
+  .modal-dark .modal-title { color: var(--white); }
+  .modal-sub { color: var(--soft); font-size: 0.88rem; margin-bottom: 28px; }
+  .modal-dark .modal-sub { color: #777; }
+  .modal-form .form-group label { color: var(--mid); }
+  .modal-dark .form-group label { color: #aaa; }
+  .modal-form .form-group input, .modal-form .form-group select, .modal-form .form-group textarea {
+    background: #f8f8f8; border: 1px solid #e0e0e0; color: var(--charcoal);
+  }
+  .modal-dark .form-group input, .modal-dark .form-group select, .modal-dark .form-group textarea {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: white;
+  }
+  .modal-form .form-group input:focus, .modal-form .form-group textarea:focus { outline: none; border-color: var(--gold); }
+  .modal-tabs { display: flex; border-bottom: 1px solid #eee; margin-bottom: 24px; }
+  .modal-dark .modal-tabs { border-color: #333; }
+  .modal-tab { padding: 10px 20px; cursor: pointer; font-size: 0.88rem; border-bottom: 2px solid transparent; color: var(--soft); transition: all .2s; }
+  .modal-tab.active { border-color: var(--gold); color: var(--gold); font-weight: 500; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .btn-modal { width: 100%; background: var(--gold); color: white; border: none; padding: 13px; border-radius: var(--radius); font-size: 0.9rem; font-family: 'Inter'; cursor: pointer; letter-spacing: 1px; transition: background .2s; margin-top: 4px; }
+  .btn-modal:hover { background: var(--gold-light); }
+  .modal-switch { text-align: center; margin-top: 20px; font-size: 0.85rem; color: var(--soft); }
+  .modal-switch a { color: var(--gold); cursor: pointer; text-decoration: none; }
+  .msg-ok { color: var(--success); font-size: 0.85rem; margin-top: 10px; text-align: center; }
+  .msg-err { color: var(--error); font-size: 0.85rem; margin-top: 10px; text-align: center; }
+
+  /* ===== ADMIN PANEL ===== */
+  #adminPanel { display: none; position: fixed; inset: 0; z-index: 3000; background: #0f0f0f; overflow-y: auto; }
+  .admin-header { background: #1a1a1a; padding: 0 32px; height: 60px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #2a2a2a; }
+  .admin-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold); }
+  .admin-close { background: none; border: 1px solid #333; color: #aaa; padding: 6px 16px; border-radius: var(--radius); cursor: pointer; font-size: 0.82rem; transition: all .2s; }
+  .admin-close:hover { border-color: var(--gold); color: var(--gold); }
+  .admin-body { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 60px); }
+  .admin-nav { background: #141414; border-right: 1px solid #1f1f1f; padding: 24px 0; }
+  .admin-nav-item { padding: 12px 24px; cursor: pointer; font-size: 0.85rem; color: #777; transition: all .2s; display: flex; align-items: center; gap: 10px; }
+  .admin-nav-item.active, .admin-nav-item:hover { background: rgba(200,150,62,0.1); color: var(--gold); }
+  .admin-content { padding: 32px; }
+  .admin-tab-content { display: none; }
+  .admin-tab-content.active { display: block; }
+  .admin-section-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: white; margin-bottom: 24px; }
+  .upload-zone { border: 2px dashed #333; border-radius: 8px; padding: 48px; text-align: center; cursor: pointer; transition: border-color .2s; margin-bottom: 24px; }
+  .upload-zone:hover, .upload-zone.drag { border-color: var(--gold); background: rgba(200,150,62,0.05); }
+  .upload-zone p { color: #666; font-size: 0.9rem; margin-top: 10px; }
+  .upload-zone .upload-icon { font-size: 3rem; }
+  .upload-preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .upload-preview-item { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 1; background: #1a1a1a; }
+  .upload-preview-item img, .upload-preview-item video { width: 100%; height: 100%; object-fit: cover; }
+  .upload-preview-item .remove-btn { position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,0.7); color: white; border: none; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; }
+  .admin-form-group { margin-bottom: 16px; }
+  .admin-form-group label { color: #aaa; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 8px; }
+  .admin-form-group input, .admin-form-group select, .admin-form-group textarea {
+    width: 100%; background: #1a1a1a; border: 1px solid #2a2a2a; color: white;
+    padding: 10px 14px; border-radius: var(--radius); font-family: 'Inter'; font-size: 0.88rem;
+  }
+  .admin-form-group input:focus, .admin-form-group select:focus { outline: none; border-color: var(--gold); }
+  .admin-form-group select option { background: #1a1a1a; }
+  .btn-admin { background: var(--gold); color: white; border: none; padding: 10px 24px; border-radius: var(--radius); cursor: pointer; font-size: 0.85rem; font-family: 'Inter'; letter-spacing: 1px; transition: background .2s; }
+  .btn-admin:hover { background: var(--gold-light); }
+  .btn-admin-danger { background: #c0392b; }
+  .btn-admin-danger:hover { background: #e74c3c; }
+  .admin-table { width: 100%; border-collapse: collapse; }
+  .admin-table th { text-align: left; padding: 10px 14px; color: #777; font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid #222; }
+  .admin-table td { padding: 12px 14px; color: #ccc; font-size: 0.85rem; border-bottom: 1px solid #1a1a1a; vertical-align: middle; }
+  .admin-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .status-badge { display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 0.75rem; }
+  .status-new { background: rgba(52,152,219,0.2); color: #5dade2; }
+  .status-done { background: rgba(39,174,96,0.2); color: #58d68d; }
+  .status-pending { background: rgba(241,196,15,0.2); color: #f4d03f; }
+  .admin-stat-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .admin-stat { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px; padding: 20px; }
+  .admin-stat-val { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--gold); }
+  .admin-stat-label { color: #666; font-size: 0.8rem; margin-top: 4px; }
+  .media-grid-admin { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .media-item-admin { position: relative; border-radius: var(--radius); overflow: hidden; background: #1a1a1a; }
+  .media-item-admin img, .media-item-admin video { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .media-item-admin .media-actions { position: absolute; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0; transition: opacity .2s; }
+  .media-item-admin:hover .media-actions { opacity: 1; }
+  .media-type-badge { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,0.7); color: white; font-size: 0.7rem; padding: 2px 7px; border-radius: 8px; }
+
+  /* Admin tab in auth modal */
+  .admin-tab-trigger { color: var(--gold) !important; }
+  .admin-tab-trigger.active { border-color: var(--gold) !important; color: var(--gold) !important; }
+  .admin-login-badge {
+    background: linear-gradient(135deg, rgba(200,150,62,0.15), rgba(200,150,62,0.05));
+    border: 1px solid rgba(200,150,62,0.35);
+    color: var(--gold-light);
+    text-align: center;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+  .btn-modal-admin { background: linear-gradient(135deg, #7d4e00, #c8963e) !important; }
+  .btn-modal-admin:hover { background: linear-gradient(135deg, #a06310, #e8b96a) !important; }
+
+  /* Feedback / stars */
+  .stars-input { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+  .stars-input input { display: none; }
+  .stars-input label { font-size: 2rem; color: #ddd; cursor: pointer; transition: color .15s; }
+  .stars-input input:checked ~ label, .stars-input label:hover, .stars-input label:hover ~ label { color: var(--gold); }
+
+  /* Lightbox */
+  #lightbox { display: none; position: fixed; inset: 0; z-index: 5000; background: rgba(0,0,0,0.95); align-items: center; justify-content: center; }
+  #lightbox.open { display: flex; }
+  #lightbox img, #lightbox video { max-width: 90vw; max-height: 85vh; border-radius: 4px; object-fit: contain; }
+  #lightbox .lb-close { position: absolute; top: 20px; right: 28px; color: white; font-size: 2rem; cursor: pointer; }
+
+  /* Toast */
+  #toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: var(--charcoal); color: white; padding: 12px 28px; border-radius: 24px; font-size: 0.88rem; z-index: 9999; opacity: 0; transition: opacity .3s; pointer-events: none; border-left: 3px solid var(--gold); }
+  #toast.show { opacity: 1; }
+
+  @media(max-width:768px){
+    /* Nav: two-row layout on mobile */
+    nav {
+      padding: 0 16px;
+      height: auto;
+      flex-wrap: wrap;
+      gap: 0;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    .nav-logo { font-size: 1.25rem; flex: 1; }
+    .nav-links { display: none; }
+    #navUser {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+      max-width: calc(100% - 130px);
+    }
+    .nav-user-name {
+      font-size: 0.72rem;
+      max-width: 130px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .nav-btn {
+      padding: 7px 12px;
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+    /* Push user row to second line when too wide */
+    @media(max-width:480px){
+      nav { flex-direction: column; align-items: flex-start; padding: 10px 16px; gap: 8px; }
+      #navUser { max-width: 100%; width: 100%; justify-content: flex-start; }
+      #hero { padding-top: 100px; }
+    }
+    section { padding: 60px 20px; }
+    .admin-body { grid-template-columns: 1fr; }
+    .admin-nav { display: flex; overflow-x: auto; border-right: none; border-bottom: 1px solid #1f1f1f; padding: 0; }
+    .admin-nav-item { white-space: nowrap; }
+    .admin-content { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="nav-logo" onclick="scrollTo(0,0)">SNEHA STUDIO</div>
+  <div class="nav-links">
+    <a href="#gallery">Gallery</a>
+    <a href="#services">Services</a>
+    <a href="#ratings">Reviews</a>
+    <a href="#request">Book</a>
+  </div>
+  <div class="nav-user" id="navUser">
+    <button class="nav-btn" onclick="openAuthModal()">Login / Sign Up</button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Capturing Life's Finest Moments</div>
+    <h1 class="hero-title">Sneha<br><em>Studio</em></h1>
+    <p class="hero-sub">Professional photography & videography — weddings, portraits, events, and commercial work.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('request').scrollIntoView({behavior:'smooth'})">Book a Session</button>
+      <button class="btn-outline" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">View Gallery</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <div class="gallery-header">
+    <div>
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">Portfolio</h2>
+    </div>
+    <div class="gallery-filter">
+      <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+      <button class="filter-btn" onclick="filterGallery('photo', this)">Photos</button>
+      <button class="filter-btn" onclick="filterGallery('video', this)">Videos</button>
+      <button class="filter-btn" onclick="filterGallery('wedding', this)">Wedding</button>
+      <button class="filter-btn" onclick="filterGallery('portrait', this)">Portrait</button>
+      <button class="filter-btn" onclick="filterGallery('event', this)">Event</button>
+    </div>
+  </div>
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-empty">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      <p>No media uploaded yet. Check back soon!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title" style="color:white">Our Services</h2>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">💍</div><div class="service-name">Wedding Photography</div><div class="service-desc">Full-day coverage capturing every precious moment of your special day.</div></div>
+    <div class="service-card"><div class="service-icon">🎥</div><div class="service-name">Wedding Videography</div><div class="service-desc">Cinematic wedding films and highlight reels you'll cherish forever.</div></div>
+    <div class="service-card"><div class="service-icon">👤</div><div class="service-name">Portrait Sessions</div><div class="service-desc">Professional portraits for individuals, couples, and families.</div></div>
+    <div class="service-card"><div class="service-icon">🎉</div><div class="service-name">Event Coverage</div><div class="service-desc">Corporate events, birthday parties, graduations, and more.</div></div>
+    <div class="service-card"><div class="service-icon">🏢</div><div class="service-name">Commercial Photography</div><div class="service-desc">Product shoots, branding, and promotional material.</div></div>
+    <div class="service-card"><div class="service-icon">👶</div><div class="service-name">Newborn & Baby</div><div class="service-desc">Gentle, beautiful photography for your newest family member.</div></div>
+  </div>
+</section>
+
+<!-- ===== RATINGS ===== -->
+<section id="ratings">
+  <div class="section-label">Client Feedback</div>
+  <h2 class="section-title">Reviews & Ratings</h2>
+  <div id="ratingSummary">
+    <div class="rating-summary">
+      <div class="rating-big">
+        <div class="rating-num" id="avgRating">—</div>
+        <div class="rating-stars-big" id="avgStars">☆☆☆☆☆</div>
+        <div class="rating-total" id="totalReviews">No reviews yet</div>
+      </div>
+      <div class="rating-bars" id="ratingBars"></div>
+    </div>
+  </div>
+  <div class="reviews-grid" id="reviewsGrid">
+    <div class="reviews-empty">
+      <p>No reviews yet. Be the first to share your experience!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REQUEST FORM ===== -->
+<section id="request">
+  <div class="section-label">Get in Touch</div>
+  <h2 class="section-title" style="color:white">Book a Session</h2>
+  <p class="section-sub" style="color:#777">Tell us about your photography needs and we'll get back to you promptly.</p>
+  <div class="request-form-wrap" id="requestFormWrap">
+    <div class="form-notice login-req" id="loginNotice">
+      <a onclick="openAuthModal()">Login or create an account</a> to submit a booking request.
+    </div>
+    <div id="requestFormFields" style="display:none">
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" id="reqName" placeholder="Full name"/></div>
+        <div class="form-group"><label>Phone</label><input type="tel" id="reqPhone" placeholder="+91 00000 00000"/></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" id="reqEmail" placeholder="your@email.com"/></div>
+      <div class="form-row">
+        <div class="form-group"><label>Service Type</label>
+          <select id="reqService">
+            <option value="">Select service…</option>
+            <option>Wedding Photography</option>
+            <option>Wedding Videography</option>
+            <option>Portrait Session</option>
+            <option>Event Coverage</option>
+            <option>Commercial Photography</option>
+            <option>Newborn & Baby</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Preferred Date</label><input type="date" id="reqDate"/></div>
+      </div>
+      <div class="form-group"><label>Message</label><textarea id="reqMessage" placeholder="Tell us more about your event, location, special requirements…"></textarea></div>
+      <button class="btn-primary" style="width:100%;padding:14px" onclick="submitRequest()">Send Booking Request</button>
+      <div id="reqMsg" style="margin-top:10px;text-align:center;font-size:.85rem"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">Sneha Studio</div>
+  <div class="footer-tagline">Photography & Videography · Every Moment Matters</div>
+  <div class="footer-copy">© 2025 Sneha Studio. All rights reserved.</div>
+</footer>
+
+<!-- ===== AUTH MODAL ===== -->
+<div class="modal-backdrop" id="authModal">
+  <div class="modal modal-dark">
+    <button class="modal-close" onclick="closeAuthModal()">✕</button>
+    <h2 class="modal-title">Welcome</h2>
+    <p class="modal-sub" id="authModalSub">Login, create an account, or access Admin</p>
+    <div class="modal-tabs">
+      <div class="modal-tab active" onclick="switchAuthTab('login')">Login</div>
+      <div class="modal-tab" onclick="switchAuthTab('signup')">Sign Up</div>
+      <div class="modal-tab admin-tab-trigger" onclick="switchAuthTab('admin')">⚙ Admin</div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="tab-content active modal-form" id="tab-login">
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="your@email.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••••"/></div>
+      <button class="btn-modal" onclick="doLogin()">Login</button>
+      <div id="loginMsg" class="msg-err"></div>
+    </div>
+
+    <!-- SIGNUP -->
+    <div class="tab-content modal-form" id="tab-signup">
+      <div class="form-group"><label>Full Name</label><input type="text" id="signupName" placeholder="Your full name"/></div>
+      <div class="form-group"><label>Email</label><input type="email" id="signupEmail" placeholder="your@email.com"/></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="signupPhone" placeholder="+91 00000 00000"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="signupPassword" placeholder="Create a password"/></div>
+      <button class="btn-modal" onclick="doSignup()">Create Account</button>
+      <div id="signupMsg" class="msg-err"></div>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div class="tab-content modal-form" id="tab-admin">
+      <div class="admin-login-badge">🔐 Admin Access Only</div>
+      <div class="form-group"><label>Admin Email</label><input type="email" id="adminEmail" placeholder="admin@snehastudio.com"/></div>
+      <div class="form-group"><label>Admin Password</label><input type="password" id="adminPassword" placeholder="••••••••"/></div>
+      <button class="btn-modal btn-modal-admin" onclick="doAdminLogin()">Enter Admin Panel</button>
+      <div id="adminLoginMsg" class="msg-err"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FEEDBACK MODAL ===== -->
+<div class="modal-backdrop" id="feedbackModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeFeedback()">✕</button>
+    <h2 class="modal-title">Share Your Experience</h2>
+    <p class="modal-sub">We'd love to hear how your session went</p>
+    <div class="modal-form">
+      <div class="form-group">
+        <label>Your Rating</label>
+        <div class="stars-input">
+          <input type="radio" name="rating" id="s5" value="5"/><label for="s5">★</label>
+          <input type="radio" name="rating" id="s4" value="4"/><label for="s4">★</label>
+          <input type="radio" name="rating" id="s3" value="3"/><label for="s3">★</label>
+          <input type="radio" name="rating" id="s2" value="2"/><label for="s2">★</label>
+          <input type="radio" name="rating" id="s1" value="1"/><label for="s1">★</label>
+        </div>
+      </div>
+      <div class="form-group"><label>Your Review</label><textarea id="feedbackText" rows="4" placeholder="Tell others about your experience with Sneha Studio…"></textarea></div>
+      <button class="btn-modal" onclick="submitFeedback()">Submit Review</button>
+      <div id="feedbackMsg" style="margin-top:10px;text-align:center;font-size:.85rem"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LIGHTBOX ===== -->
+<div id="lightbox" onclick="closeLightbox()">
+  <div class="lb-close" onclick="closeLightbox()">✕</div>
+  <div id="lightboxContent"></div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast"></div>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div id="adminPanel">
+  <div class="admin-header">
+    <div class="admin-logo">⚙ Sneha Studio — Admin</div>
+    <button class="admin-close" onclick="closeAdmin()">← Back to Site</button>
+  </div>
+  <div class="admin-body">
+    <div class="admin-nav">
+      <div class="admin-nav-item active" onclick="switchAdminTab('dashboard')">📊 Dashboard</div>
+      <div class="admin-nav-item" onclick="switchAdminTab('upload')">📤 Upload Media</div>
+      <div class="admin-nav-item" onclick="switchAdminTab('media')">🖼 Manage Media</div>
+      <div class="admin-nav-item" onclick="switchAdminTab('requests')">📋 Booking Requests</div>
+      <div class="admin-nav-item" onclick="switchAdminTab('reviews')">⭐ Reviews</div>
+      <div class="admin-nav-item" onclick="switchAdminTab('customers')">👥 Customers</div>
+    </div>
+    <div class="admin-content">
+
+      <!-- DASHBOARD -->
+      <div class="admin-tab-content active" id="admin-dashboard">
+        <div class="admin-section-title">Dashboard Overview</div>
+        <div class="admin-stat-cards">
+          <div class="admin-stat"><div class="admin-stat-val" id="stat-media">0</div><div class="admin-stat-label">Media Items</div></div>
+          <div class="admin-stat"><div class="admin-stat-val" id="stat-requests">0</div><div class="admin-stat-label">Booking Requests</div></div>
+          <div class="admin-stat"><div class="admin-stat-val" id="stat-reviews">0</div><div class="admin-stat-label">Reviews</div></div>
+          <div class="admin-stat"><div class="admin-stat-val" id="stat-customers">0</div><div class="admin-stat-label">Customers</div></div>
+          <div class="admin-stat"><div class="admin-stat-val" id="stat-rating">—</div><div class="admin-stat-label">Avg Rating</div></div>
+        </div>
+        <div style="color:#555;font-size:.88rem">Use the sidebar to manage your studio content.</div>
+      </div>
+
+      <!-- UPLOAD -->
+      <div class="admin-tab-content" id="admin-upload">
+        <div class="admin-section-title">Upload Media</div>
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()"
+          ondragover="event.preventDefault();this.classList.add('drag')"
+          ondragleave="this.classList.remove('drag')"
+          ondrop="handleDrop(event)">
+          <div class="upload-icon">📁</div>
+          <p>Click or drag photos/videos here to upload</p>
+          <p style="font-size:.78rem;color:#555;margin-top:6px">Supports JPG, PNG, WebP, MP4, MOV</p>
+        </div>
+        <input type="file" id="fileInput" multiple accept="image/*,video/*" style="display:none" onchange="previewFiles(event)"/>
+        <div class="upload-preview-grid" id="uploadPreviewGrid"></div>
+        <div id="uploadMeta" style="display:none">
+          <div class="form-row">
+            <div class="admin-form-group"><label>Category</label>
+              <select id="uploadCategory">
+                <option value="photo">Photo</option>
+                <option value="video">Video</option>
+                <option value="wedding">Wedding</option>
+                <option value="portrait">Portrait</option>
+                <option value="event">Event</option>
+              </select>
+            </div>
+            <div class="admin-form-group"><label>Caption (optional)</label><input type="text" id="uploadCaption" placeholder="Short description…"/></div>
+          </div>
+          <button class="btn-admin" onclick="publishMedia()">Publish to Gallery</button>
+          <span id="uploadMsg" style="color:#58d68d;margin-left:14px;font-size:.85rem"></span>
+        </div>
+      </div>
+
+      <!-- MANAGE MEDIA -->
+      <div class="admin-tab-content" id="admin-media">
+        <div class="admin-section-title">Manage Media</div>
+        <div class="media-grid-admin" id="adminMediaGrid"><p style="color:#555">No media uploaded yet.</p></div>
+      </div>
+
+      <!-- REQUESTS -->
+      <div class="admin-tab-content" id="admin-requests">
+        <div class="admin-section-title">Booking Requests</div>
+        <div style="overflow-x:auto">
+          <table class="admin-table">
+            <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Service</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="requestsTableBody"><tr><td colspan="8" style="color:#555;text-align:center;padding:24px">No requests yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REVIEWS ADMIN -->
+      <div class="admin-tab-content" id="admin-reviews">
+        <div class="admin-section-title">Customer Reviews</div>
+        <table class="admin-table">
+          <thead><tr><th>Customer</th><th>Rating</th><th>Review</th><th>Date</th><th>Action</th></tr></thead>
+          <tbody id="reviewsTableBody"><tr><td colspan="5" style="color:#555;text-align:center;padding:24px">No reviews yet.</td></tr></tbody>
+        </table>
+      </div>
+
+      <!-- CUSTOMERS -->
+      <div class="admin-tab-content" id="admin-customers">
+        <div class="admin-section-title">Customers</div>
+        <table class="admin-table">
+          <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th></tr></thead>
+          <tbody id="customersTableBody"><tr><td colspan="4" style="color:#555;text-align:center;padding:24px">No customers yet.</td></tr></tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA STORE (localStorage for persistence)
+// ============================================================
+const ADMIN_EMAIL = 'admin@snehastudio.com';
+const ADMIN_PASSWORD = 'Sneha@2025';
+
+function load(key, def) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; }
+  catch(e) { return def; }
+}
+function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+let state = {
+  currentUser: load('ss_user', null),
+  media: load('ss_media', []),
+  requests: load('ss_requests', []),
+  reviews: load('ss_reviews', []),
+  customers: load('ss_customers', []),
+  pendingFiles: []
+};
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('DOMContentLoaded', () => {
+  updateNavUser();
+  renderGallery('all');
+  renderRatings();
+  updateRequestForm();
+});
+
+function toast(msg, dur=3000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+function openAuthModal() {
+  document.getElementById('authModal').classList.add('open');
+}
+function closeAuthModal() {
+  document.getElementById('authModal').classList.remove('open');
+}
+function switchAuthTab(tab) {
+  const tabs = ['login','signup','admin'];
+  document.querySelectorAll('.modal-tab').forEach((t,i) => {
+    t.classList.toggle('active', tabs[i] === tab);
+  });
+  tabs.forEach(t => {
+    document.getElementById('tab-'+t).classList.toggle('active', t === tab);
+  });
+  const sub = document.getElementById('authModalSub');
+  if (tab === 'admin') sub.textContent = 'Admin access — studio owner only';
+  else if (tab === 'signup') sub.textContent = 'Create your customer account';
+  else sub.textContent = 'Login or create your account';
+}
+
+function doAdminLogin() {
+  const email = document.getElementById('adminEmail').value.trim();
+  const pass = document.getElementById('adminPassword').value;
+  const msg = document.getElementById('adminLoginMsg');
+  if (!email || !pass) { msg.textContent = 'Please enter email and password.'; msg.className='msg-err'; return; }
+  if (email === ADMIN_EMAIL && pass === ADMIN_PASSWORD) {
+    state.currentUser = { email, name: 'Admin', isAdmin: true };
+    save('ss_user', state.currentUser);
+    closeAuthModal();
+    updateNavUser();
+    openAdmin();
+    document.getElementById('adminEmail').value='';
+    document.getElementById('adminPassword').value='';
+    msg.textContent='';
+    return;
+  }
+  msg.textContent = 'Invalid admin credentials.';
+  msg.className = 'msg-err';
+}
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPassword').value;
+  const msg = document.getElementById('loginMsg');
+  if (!email || !pass) { msg.textContent = 'Please fill all fields.'; msg.className='msg-err'; return; }
+  if (email === ADMIN_EMAIL && pass === ADMIN_PASSWORD) {
+    state.currentUser = { email, name: 'Admin', isAdmin: true };
+    save('ss_user', state.currentUser);
+    closeAuthModal();
+    updateNavUser();
+    openAdmin();
+    return;
+  }
+  const cust = state.customers.find(c => c.email === email && c.password === pass);
+  if (!cust) { msg.textContent = 'Invalid email or password.'; msg.className='msg-err'; return; }
+  state.currentUser = { email, name: cust.name, isAdmin: false };
+  save('ss_user', state.currentUser);
+  closeAuthModal();
+  updateNavUser();
+  updateRequestForm();
+  toast(`Welcome back, ${cust.name}!`);
+}
+
+function doSignup() {
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const phone = document.getElementById('signupPhone').value.trim();
+  const pass = document.getElementById('signupPassword').value;
+  const msg = document.getElementById('signupMsg');
+  if (!name || !email || !pass) { msg.textContent = 'Please fill required fields.'; msg.className='msg-err'; return; }
+  if (state.customers.find(c => c.email === email)) { msg.textContent = 'Email already registered.'; msg.className='msg-err'; return; }
+  const cust = { name, email, phone, password: pass, joined: new Date().toISOString() };
+  state.customers.push(cust);
+  save('ss_customers', state.customers);
+  state.currentUser = { email, name, isAdmin: false };
+  save('ss_user', state.currentUser);
+  closeAuthModal();
+  updateNavUser();
+  updateRequestForm();
+  toast(`Account created! Welcome, ${name}!`);
+  document.getElementById('signupName').value='';
+  document.getElementById('signupEmail').value='';
+  document.getElementById('signupPhone').value='';
+  document.getElementById('signupPassword').value='';
+}
+
+function doLogout() {
+  state.currentUser = null;
+  save('ss_user', null);
+  updateNavUser();
+  updateRequestForm();
+  toast('Logged out successfully.');
+}
+
+function updateNavUser() {
+  const el = document.getElementById('navUser');
+  if (state.currentUser) {
+    if (state.currentUser.isAdmin) {
+      el.innerHTML = `
+        <span class="nav-user-name">⚙ Admin</span>
+        <button class="nav-btn" onclick="openAdmin()">Dashboard</button>
+        <button class="nav-btn" style="background:#c0392b;color:#fff" onclick="doLogout()">Logout</button>`;
+    } else {
+      el.innerHTML = `
+        <span class="nav-user-name">👤 ${state.currentUser.name}</span>
+        <button class="nav-btn" onclick="openFeedback()">Review</button>
+        <button class="nav-btn" style="background:#c0392b;color:#fff" onclick="doLogout()">Logout</button>`;
+    }
+  } else {
+    el.innerHTML = `<button class="nav-btn" onclick="openAuthModal()">Login / Sign Up</button>`;
+  }
+}
+
+function updateRequestForm() {
+  const notice = document.getElementById('loginNotice');
+  const fields = document.getElementById('requestFormFields');
+  if (state.currentUser && !state.currentUser.isAdmin) {
+    notice.style.display = 'none';
+    fields.style.display = 'block';
+    document.getElementById('reqName').value = state.currentUser.name || '';
+    document.getElementById('reqEmail').value = state.currentUser.email || '';
+  } else {
+    notice.style.display = 'block';
+    fields.style.display = 'none';
+  }
+}
+
+// ============================================================
+// GALLERY
+// ============================================================
+function renderGallery(filter) {
+  const grid = document.getElementById('galleryGrid');
+  let items = state.media;
+  if (filter !== 'all') items = items.filter(m => m.category === filter);
+  if (!items.length) {
+    grid.innerHTML = `<div class="gallery-empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><p>No media in this category yet.</p></div>`;
+    return;
+  }
+  grid.innerHTML = items.map((m,i) => {
+    if (m.type === 'video') {
+      return `<div class="gallery-item" data-idx="${i}">
+        <div class="gallery-item-type">🎥 Video</div>
+        <video src="${m.src}" muted playsinline onclick="openLightbox('video','${m.src}')"></video>
+        <div class="gallery-item-overlay"><div class="gallery-item-meta">${m.caption||''}</div></div>
+      </div>`;
+    }
+    return `<div class="gallery-item" onclick="openLightbox('image','${m.src}')">
+      <div class="gallery-item-type">${m.category}</div>
+      <img src="${m.src}" alt="${m.caption||'Studio photo'}" loading="lazy"/>
+      <div class="gallery-item-overlay"><div class="gallery-item-meta">${m.caption||''}</div></div>
+    </div>`;
+  }).join('');
+}
+
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGallery(cat);
+}
+
+// ============================================================
+// RATINGS
+// ============================================================
+function renderRatings() {
+  const reviews = state.reviews;
+  const avgEl = document.getElementById('avgRating');
+  const starsEl = document.getElementById('avgStars');
+  const totalEl = document.getElementById('totalReviews');
+  const barsEl = document.getElementById('ratingBars');
+  const grid = document.getElementById('reviewsGrid');
+
+  if (!reviews.length) {
+    avgEl.textContent = '—';
+    starsEl.textContent = '☆☆☆☆☆';
+    totalEl.textContent = 'No reviews yet';
+    barsEl.innerHTML = '';
+    grid.innerHTML = '<div class="reviews-empty"><p>No reviews yet. Be the first to share your experience!</p></div>';
+    return;
+  }
+  const avg = reviews.reduce((s,r) => s + r.rating, 0) / reviews.length;
+  avgEl.textContent = avg.toFixed(1);
+  starsEl.textContent = starString(avg);
+  totalEl.textContent = `${reviews.length} review${reviews.length>1?'s':''}`;
+  const counts = [0,0,0,0,0];
+  reviews.forEach(r => counts[r.rating-1]++);
+  barsEl.innerHTML = [5,4,3,2,1].map(n => {
+    const pct = reviews.length ? Math.round((counts[n-1]/reviews.length)*100) : 0;
+    return `<div class="rating-bar-row">
+      <span>${n}★</span>
+      <div class="rating-bar-track"><div class="rating-bar-fill" style="width:${pct}%"></div></div>
+      <span>${counts[n-1]}</span>
+    </div>`;
+  }).join('');
+  grid.innerHTML = [...reviews].reverse().map(r => `
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">${r.name.charAt(0).toUpperCase()}</div>
+        <div class="review-meta">
+          <div class="review-name">${escHtml(r.name)}</div>
+          <div class="review-date">${new Date(r.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>
+        </div>
+      </div>
+      <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+      <div class="review-text">${escHtml(r.text)}</div>
+    </div>
+  `).join('');
+}
+
+function starString(avg) {
+  const full = Math.floor(avg);
+  const half = avg - full >= 0.5;
+  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(5 - full - (half?1:0));
+}
+
+// ============================================================
+// FEEDBACK
+// ============================================================
+function openFeedback() {
+  if (!state.currentUser || state.currentUser.isAdmin) { toast('Please login to leave a review.'); return; }
+  document.getElementById('feedbackModal').classList.add('open');
+}
+function closeFeedback() {
+  document.getElementById('feedbackModal').classList.remove('open');
+  document.getElementById('feedbackMsg').textContent = '';
+  document.getElementById('feedbackText').value = '';
+  document.querySelectorAll('input[name="rating"]').forEach(r => r.checked = false);
+}
+function submitFeedback() {
+  const ratingEl = document.querySelector('input[name="rating"]:checked');
+  const text = document.getElementById('feedbackText').value.trim();
+  const msg = document.getElementById('feedbackMsg');
+  if (!ratingEl) { msg.textContent = 'Please select a rating.'; msg.style.color='#c0392b'; return; }
+  if (!text) { msg.textContent = 'Please write a short review.'; msg.style.color='#c0392b'; return; }
+  const review = {
+    name: state.currentUser.name,
+    email: state.currentUser.email,
+    rating: parseInt(ratingEl.value),
+    text, date: new Date().toISOString()
+  };
+  state.reviews.push(review);
+  save('ss_reviews', state.reviews);
+  renderRatings();
+  msg.textContent = 'Thank you for your review!';
+  msg.style.color = '#27ae60';
+  setTimeout(closeFeedback, 1800);
+  toast('Review submitted! Thank you ⭐');
+}
+
+// ============================================================
+// BOOKING REQUEST
+// ============================================================
+function submitRequest() {
+  const name = document.getElementById('reqName').value.trim();
+  const email = document.getElementById('reqEmail').value.trim();
+  const phone = document.getElementById('reqPhone').value.trim();
+  const service = document.getElementById('reqService').value;
+  const date = document.getElementById('reqDate').value;
+  const message = document.getElementById('reqMessage').value.trim();
+  const msgEl = document.getElementById('reqMsg');
+  if (!name || !email || !service) { msgEl.textContent='Please fill Name, Email, and Service.'; msgEl.style.color='#c0392b'; return; }
+  const req = { id: Date.now(), name, email, phone, service, date, message, status: 'new', submitted: new Date().toISOString() };
+  state.requests.push(req);
+  save('ss_requests', state.requests);
+  msgEl.textContent = '✅ Request sent! We will contact you shortly.';
+  msgEl.style.color = '#27ae60';
+  document.getElementById('reqPhone').value='';
+  document.getElementById('reqService').value='';
+  document.getElementById('reqDate').value='';
+  document.getElementById('reqMessage').value='';
+  toast('Booking request submitted!');
+}
+
+// ============================================================
+// LIGHTBOX
+// ============================================================
+function openLightbox(type, src) {
+  const lb = document.getElementById('lightbox');
+  const cnt = document.getElementById('lightboxContent');
+  if (type === 'video') {
+    cnt.innerHTML = `<video src="${src}" controls autoplay style="max-width:90vw;max-height:85vh;border-radius:4px"></video>`;
+  } else {
+    cnt.innerHTML = `<img src="${src}" alt="Gallery"/>`;
+  }
+  lb.classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lightboxContent').innerHTML = '';
+}
+
+// ============================================================
+// ADMIN
+// ============================================================
+function openAdmin() {
+  if (!state.currentUser?.isAdmin) { toast('Admin access only.'); return; }
+  document.getElementById('adminPanel').style.display = 'block';
+  refreshAdminDashboard();
+  renderAdminMedia();
+  renderAdminRequests();
+  renderAdminReviews();
+  renderAdminCustomers();
+}
+function closeAdmin() {
+  document.getElementById('adminPanel').style.display = 'none';
+}
+function switchAdminTab(tab) {
+  document.querySelectorAll('.admin-nav-item').forEach(i => i.classList.remove('active'));
+  document.querySelectorAll('.admin-tab-content').forEach(t => t.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('admin-' + tab).classList.add('active');
+}
+
+function refreshAdminDashboard() {
+  document.getElementById('stat-media').textContent = state.media.length;
+  document.getElementById('stat-requests').textContent = state.requests.length;
+  document.getElementById('stat-reviews').textContent = state.reviews.length;
+  document.getElementById('stat-customers').textContent = state.customers.length;
+  const avg = state.reviews.length ? (state.reviews.reduce((s,r)=>s+r.rating,0)/state.reviews.length).toFixed(1) : '—';
+  document.getElementById('stat-rating').textContent = avg;
+}
+
+// --- Upload ---
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('uploadZone').classList.remove('drag');
+  processFiles(e.dataTransfer.files);
+}
+function previewFiles(e) { processFiles(e.target.files); }
+function processFiles(files) {
+  state.pendingFiles = [];
+  const grid = document.getElementById('uploadPreviewGrid');
+  grid.innerHTML = '';
+  [...files].forEach((file, i) => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      state.pendingFiles[i] = { src: ev.target.result, type: file.type.startsWith('video') ? 'video' : 'image', name: file.name };
+      const div = document.createElement('div');
+      div.className = 'upload-preview-item';
+      if (file.type.startsWith('video')) {
+        div.innerHTML = `<video src="${ev.target.result}" muted></video><button class="remove-btn" onclick="removePreview(${i})">✕</button>`;
+      } else {
+        div.innerHTML = `<img src="${ev.target.result}" alt="${file.name}"/><button class="remove-btn" onclick="removePreview(${i})">✕</button>`;
+      }
+      grid.appendChild(div);
+    };
+    reader.readAsDataURL(file);
+  });
+  document.getElementById('uploadMeta').style.display = files.length ? 'block' : 'none';
+}
+function removePreview(i) {
+  state.pendingFiles[i] = null;
+  const items = document.querySelectorAll('.upload-preview-item');
+  if (items[i]) items[i].remove();
+  if (!document.querySelectorAll('.upload-preview-item').length) {
+    document.getElementById('uploadMeta').style.display = 'none';
+  }
+}
+function publishMedia() {
+  const category = document.getElementById('uploadCategory').value;
+  const caption = document.getElementById('uploadCaption').value;
+  const files = state.pendingFiles.filter(Boolean);
+  if (!files.length) { toast('No files to publish.'); return; }
+  files.forEach(f => {
+    state.media.push({ src: f.src, type: f.type === 'video' ? 'video' : 'photo', category, caption, uploaded: new Date().toISOString() });
+  });
+  save('ss_media', state.media);
+  state.pendingFiles = [];
+  document.getElementById('uploadPreviewGrid').innerHTML = '';
+  document.getElementById('uploadMeta').style.display = 'none';
+  document.getElementById('uploadCaption').value = '';
+  document.getElementById('fileInput').value = '';
+  document.getElementById('uploadMsg').textContent = `${files.length} file(s) published!`;
+  setTimeout(() => document.getElementById('uploadMsg').textContent='', 3000);
+  renderGallery('all');
+  renderAdminMedia();
+  refreshAdminDashboard();
+  toast(`${files.length} item(s) added to gallery!`);
+}
+
+function renderAdminMedia() {
+  const grid = document.getElementById('adminMediaGrid');
+  if (!state.media.length) { grid.innerHTML = '<p style="color:#555">No media uploaded yet.</p>'; return; }
+  grid.innerHTML = state.media.map((m,i) => {
+    const thumb = m.type === 'video'
+      ? `<video src="${m.src}" muted></video>`
+      : `<img src="${m.src}" alt=""/>`;
+    return `<div class="media-item-admin">
+      ${thumb}
+      <div class="media-type-badge">${m.category}</div>
+      <div class="media-actions">
+        <button class="btn-admin btn-admin-danger" onclick="deleteMedia(${i})">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function deleteMedia(i) {
+  if (!confirm('Delete this media item?')) return;
+  state.media.splice(i, 1);
+  save('ss_media', state.media);
+  renderAdminMedia();
+  renderGallery('all');
+  refreshAdminDashboard();
+  toast('Media deleted.');
+}
+
+function renderAdminRequests() {
+  const tbody = document.getElementById('requestsTableBody');
+  if (!state.requests.length) { tbody.innerHTML = '<tr><td colspan="8" style="color:#555;text-align:center;padding:24px">No requests yet.</td></tr>'; return; }
+  tbody.innerHTML = [...state.requests].reverse().map((r,i) => `
+    <tr>
+      <td>#${state.requests.length - i}</td>
+      <td>${escHtml(r.name)}</td>
+      <td>${escHtml(r.email)}</td>
+      <td>${escHtml(r.phone||'—')}</td>
+      <td>${escHtml(r.service)}</td>
+      <td>${r.date || '—'}</td>
+      <td><span class="status-badge status-${r.status}">${r.status}</span></td>
+      <td>
+        <button class="btn-admin" style="padding:5px 12px;font-size:.78rem" onclick="markDone(${state.requests.length-1-i})">✓ Done</button>
+      </td>
+    </tr>
+  `).join('');
+}
+function markDone(i) {
+  state.requests[i].status = 'done';
+  save('ss_requests', state.requests);
+  renderAdminRequests();
+  toast('Request marked as done.');
+}
+
+function renderAdminReviews() {
+  const tbody = document.getElementById('reviewsTableBody');
+  if (!state.reviews.length) { tbody.innerHTML = '<tr><td colspan="5" style="color:#555;text-align:center;padding:24px">No reviews yet.</td></tr>'; return; }
+  tbody.innerHTML = [...state.reviews].reverse().map((r,i) => `
+    <tr>
+      <td>${escHtml(r.name)}</td>
+      <td>${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</td>
+      <td style="max-width:280px">${escHtml(r.text)}</td>
+      <td>${new Date(r.date).toLocaleDateString('en-IN')}</td>
+      <td><button class="btn-admin btn-admin-danger" style="padding:5px 12px;font-size:.78rem" onclick="deleteReview(${state.reviews.length-1-i})">Delete</button></td>
+    </tr>
+  `).join('');
+}
+function deleteReview(i) {
+  if (!confirm('Delete this review?')) return;
+  state.reviews.splice(i,1);
+  save('ss_reviews', state.reviews);
+  renderAdminReviews();
+  renderRatings();
+  refreshAdminDashboard();
+  toast('Review deleted.');
+}
+
+function renderAdminCustomers() {
+  const tbody = document.getElementById('customersTableBody');
+  if (!state.customers.length) { tbody.innerHTML = '<tr><td colspan="4" style="color:#555;text-align:center;padding:24px">No customers yet.</td></tr>'; return; }
+  tbody.innerHTML = state.customers.map(c => `
+    <tr>
+      <td>${escHtml(c.name)}</td>
+      <td>${escHtml(c.email)}</td>
+      <td>${escHtml(c.phone||'—')}</td>
+      <td>${new Date(c.joined).toLocaleDateString('en-IN')}</td>
+    </tr>
+  `).join('');
+}
+
+function escHtml(s) {
+  if (!s) return '';
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Keyboard close
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeLightbox(); closeAuthModal(); closeFeedback(); }
+});
+</script>
+</body>
+</html>
